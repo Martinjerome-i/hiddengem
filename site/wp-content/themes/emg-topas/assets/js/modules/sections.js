@@ -155,7 +155,6 @@ export function initSections(state, lenis) {
 		loops.push(tw);
 	};
 	$$('[data-marquee]').forEach((m) => loop(m, Number(m.dataset.marquee), 90));
-	$$('[data-names-row]').forEach((m) => loop(m, Number(m.dataset.namesRow), 70));
 	if (loops.length) {
 		let boost = 1;
 		ScrollTrigger.create({
@@ -283,6 +282,18 @@ export function initSections(state, lenis) {
 			}
 		});
 	}
+
+	/* ---------- 06 Menu (s-names) ---------- */
+	$$('.menu-band').forEach((band) => {
+		gsap.from(band.children, {
+			y: 24,
+			opacity: 0,
+			stagger: 0.1,
+			duration: 0.75,
+			ease: 'power3.out',
+			scrollTrigger: { trigger: band, start: 'top 86%', once: true },
+		});
+	});
 
 	/* ---------- 07 Amigos : l'illustration devient photo ---------- */
 	const duo = $('[data-duo]');
