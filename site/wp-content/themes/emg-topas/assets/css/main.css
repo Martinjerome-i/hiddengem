@@ -1003,18 +1003,18 @@ mark { background: none; color: inherit; }
    ========================================================================== */
 .s-names {
 	position: relative;
-	padding: clamp(80px, 10vw, 150px) 0 clamp(90px, 12vw, 190px);
+	padding: clamp(56px, 6vw, 96px) 0 clamp(76px, 9vw, 136px);
 	background: var(--rouge);
 	color: var(--creme);
 	overflow-x: clip;
 }
-.s-names__intro { padding: 0 var(--gutter); margin-bottom: clamp(24px, 3vw, 44px); }
-.s-names__k { color: var(--jaune); margin-bottom: 12px; }
-.s-names__title { font-size: clamp(34px, 5vw, 90px); }
+.s-names__intro { padding: 0 var(--gutter); margin-bottom: clamp(18px, 2.2vw, 28px); }
+.s-names__k { color: var(--jaune); margin-bottom: 10px; }
+.s-names__title { font-size: clamp(32px, 4.6vw, 82px); }
 
 .menu-index {
 	padding: 0 var(--gutter);
-	margin-bottom: clamp(36px, 5vw, 68px);
+	margin-bottom: clamp(24px, 3vw, 40px);
 	display: flex;
 	flex-wrap: wrap;
 	gap: 8px 10px;
@@ -1040,12 +1040,12 @@ mark { background: none; color: inherit; }
 .menu-board {
 	padding: 0 var(--gutter);
 	display: grid;
-	gap: clamp(32px, 4.5vw, 64px);
+	gap: clamp(22px, 2.6vw, 36px);
 }
 .menu-band {
 	display: grid;
 	grid-template-columns: repeat(12, 1fr);
-	gap: clamp(24px, 3.5vw, 52px);
+	gap: clamp(18px, 2.5vw, 36px);
 	align-items: start;
 }
 .menu-col-7 { grid-column: span 7; }
@@ -1054,39 +1054,47 @@ mark { background: none; color: inherit; }
 
 .menu-sheet {
 	position: relative;
-	padding: clamp(24px, 3vw, 44px);
-	border-radius: var(--radius);
+	padding: clamp(18px, 2.2vw, 28px) clamp(20px, 2.5vw, 32px);
+	border-radius: 16px;
 	background: var(--creme-fond);
 	color: var(--rouge);
 }
 .menu-sheet--creme { background: var(--creme); }
-.menu-sheet--tilt { transform: rotate(-1deg); }
 
 .menu-open {
 	position: relative;
-	padding: clamp(12px, 1.5vw, 24px) 0;
+	padding: 6px 0;
 }
 .menu-open--framed {
 	border-top: 2px solid var(--jaune);
-	padding-top: clamp(20px, 2.5vw, 32px);
+	padding-top: clamp(14px, 1.8vw, 22px);
 }
 
-.menu-cat { scroll-margin-top: calc(var(--topbar-h) + 20px); }
+.menu-cat { scroll-margin-top: calc(var(--topbar-h) + 18px); }
 .menu-cat + .menu-cat {
-	margin-top: clamp(28px, 3.5vw, 44px);
-	padding-top: clamp(24px, 3vw, 36px);
+	margin-top: clamp(18px, 2vw, 26px);
+	padding-top: clamp(16px, 1.8vw, 24px);
 	border-top: 1px dashed rgba(124, 24, 32, .28);
 }
 .menu-open .menu-cat + .menu-cat { border-top-color: rgba(239, 239, 227, .26); }
 
+.cat-top {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 14px;
+	margin-bottom: 10px;
+}
+.cat-top .cat-head { margin-bottom: 0; }
+
 .cat-head {
 	display: flex;
 	align-items: baseline;
-	gap: 12px;
-	margin-bottom: 16px;
+	gap: 10px;
+	margin-bottom: 10px;
 }
 .cat-num {
-	font: 800 clamp(26px, 2.6vw, 40px)/.9 var(--f-cond);
+	font: 800 clamp(24px, 2.3vw, 34px)/.9 var(--f-cond);
 	color: var(--orange-rouge);
 }
 .menu-open .cat-num { color: var(--jaune); }
@@ -1094,53 +1102,60 @@ mark { background: none; color: inherit; }
 	font-family: var(--f-title);
 	font-stretch: 125%;
 	font-weight: 800;
-	font-size: clamp(22px, 2.3vw, 34px);
+	font-size: clamp(20px, 2.1vw, 30px);
 	line-height: .96;
 	text-transform: uppercase;
 	color: var(--rouge);
 }
 .menu-open .cat-title { color: var(--jaune); }
 
-.menu-list { display: grid; gap: 10px; }
-.menu-list--2col { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 28px; }
+.menu-list { display: grid; gap: 6px; }
+.menu-list--2col { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 24px; }
 .menu-item {
 	display: grid;
 	grid-template-columns: 1fr auto;
 	align-items: baseline;
-	gap: 8px 16px;
-	padding-bottom: 8px;
+	gap: 6px 14px;
+	padding-bottom: 6px;
 	border-bottom: 1px solid rgba(124, 24, 32, .14);
 }
 .menu-open .menu-item { border-bottom-color: rgba(239, 239, 227, .18); }
-.menu-item__name { font: 600 clamp(16px, 1vw + 8px, 19px)/1.3 var(--f-text); }
+.menu-item__name { font: 600 clamp(15.5px, .9vw + 8px, 18px)/1.28 var(--f-text); }
 .menu-item__price {
-	font: 800 clamp(18px, 1.4vw, 24px)/1 var(--f-cond);
+	font: 800 clamp(18px, 1.3vw, 22px)/1 var(--f-cond);
 	font-variant-numeric: tabular-nums;
 	color: var(--orange-rouge);
 	white-space: nowrap;
 }
 .menu-open .menu-item__price { color: var(--jaune); }
 
-.menu-illu {
-	margin-top: 20px;
-	display: flex;
-	justify-content: flex-end;
-	color: var(--bordeaux);
-	opacity: .85;
+.menu-visual {
+	position: relative;
+	flex: none;
+	pointer-events: none;
+	will-change: transform;
 }
-.menu-illu--jaune { color: var(--jaune); opacity: .9; }
-.menu-illu svg { width: clamp(92px, 8vw, 128px); height: auto; }
+.menu-visual img {
+	display: block;
+	height: auto;
+	max-width: 100%;
+	filter: drop-shadow(0 12px 20px rgba(96, 21, 13, .22));
+}
+.menu-visual--snacks img { width: clamp(60px, 5vw, 78px); }
+.menu-visual--milkshake img { width: clamp(44px, 3.8vw, 60px); filter: drop-shadow(0 14px 22px rgba(40, 6, 10, .34)); }
+.menu-visual--momos img { width: clamp(78px, 7vw, 108px); }
+.menu-visual--brownie img { width: clamp(88px, 8vw, 120px); }
 
 .menu-notes {
-	margin: clamp(32px, 4vw, 54px) var(--gutter) 0;
-	padding: 16px 22px;
+	margin: clamp(24px, 3vw, 38px) var(--gutter) 0;
+	padding: 14px 20px;
 	border-top: 1px solid rgba(239, 239, 227, .28);
 	border-bottom: 1px solid rgba(239, 239, 227, .28);
 	display: flex;
 	flex-wrap: wrap;
 	justify-content: space-between;
-	gap: 10px 28px;
-	font: 600 clamp(15px, .6vw + 11px, 18px)/1.35 var(--f-text);
+	gap: 8px 24px;
+	font: 600 clamp(15px, .55vw + 11px, 17px)/1.35 var(--f-text);
 	color: var(--creme);
 }
 .menu-notes strong {
@@ -1861,10 +1876,13 @@ mark { background: none; color: inherit; }
 
 	/* Menu (s-names) */
 	.menu-index a { min-height: 44px; padding: 8px 14px; font-size: 14px; }
-	.menu-band { grid-template-columns: 1fr; gap: 28px; }
+	.menu-band { grid-template-columns: 1fr; gap: 20px; }
 	.menu-col-7, .menu-col-6, .menu-col-5 { grid-column: span 1; }
 	.menu-list--2col { grid-template-columns: 1fr; }
-	.menu-sheet--tilt { transform: none; }
+	.menu-visual--snacks img { width: 58px; }
+	.menu-visual--milkshake img { width: 44px; }
+	.menu-visual--momos img { width: 76px; }
+	.menu-visual--brownie img { width: 84px; }
 
 	/* Amigos : cadre plus haut pour remplir l'écran pendant l'épinglage */
 	.duo__frame { aspect-ratio: 4 / 5; }
