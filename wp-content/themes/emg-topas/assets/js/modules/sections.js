@@ -286,69 +286,51 @@ export function initSections(state, lenis) {
 	/* ---------- 06 Menu (s-names) ---------- */
 	const menuSection = $('.s-names');
 	if (menuSection) {
-		gsap.from('.menu-index a', {
-			y: 14,
-			opacity: 0,
-			duration: 0.5,
-			stagger: 0.025,
-			ease: 'power3.out',
-			scrollTrigger: { trigger: '.menu-index', start: 'top 92%', once: true },
-		});
-		gsap.from('.s-names__cta', {
-			y: 24,
-			opacity: 0,
-			duration: 0.8,
-			ease: 'power3.out',
-			scrollTrigger: { trigger: '.s-names__cta', start: 'top 92%', once: true },
-		});
+		const nav = $('[data-menu-nav]', menuSection);
+		const navLinks = $$('[data-menu-link]', menuSection);
+		const panels = $$('.menu-panel[id]', menuSection);
 
-		const animateBand = (band, mobile) => {
-			const cols = [...band.children];
-			const leftCol = cols[0];
-			const rightCol = cols[1];
-			const offset = mobile ? 16 : 36;
-			const dur = mobile ? 0.55 : 0.78;
-			const tl = gsap.timeline({
-				scrollTrigger: { trigger: band, start: 'top 95%', once: true },
-			});
-			if (leftCol) {
-				tl.from(leftCol, { x: -offset, opacity: 0.15, duration: dur, ease: 'power3.out', clearProps: 'transform,opacity' }, 0);
-			}
-			if (rightCol) {
-				tl.from(rightCol, { x: offset, opacity: 0.15, duration: dur, ease: 'power3.out', clearProps: 'transform,opacity' }, 0);
-			}
-			$$('.cat-head', band).forEach((head, idx) => {
-				tl.from(head, { y: 10, duration: mobile ? 0.4 : 0.52, ease: 'power3.out', clearProps: 'transform' }, 0.12 + idx * 0.06);
-			});
-			const items = $$('.menu-item', band);
-			if (items.length) {
-				tl.from(items, {
-					y: 8,
-					duration: mobile ? 0.35 : 0.45,
-					stagger: mobile ? 0.025 : 0.038,
-					ease: 'power3.out',
-					clearProps: 'transform',
-				}, 0.18);
-			}
-			$$('.menu-visual img', band).forEach((img) => {
-				tl.from(img, { scale: 0.94, duration: mobile ? 0.45 : 0.68, ease: 'power3.out', clearProps: 'transform' }, 0.2);
+		const setActive = (id) => {
+			navLinks.forEach((a) => {
+				const on = a.dataset.menuLink === id;
+				a.classList.toggle('is-active', on);
+				if (on) {
+					a.setAttribute('aria-current', 'true');
+					if (nav && nav.scrollWidth > nav.clientWidth) {
+						nav.scrollTo({ left: a.offsetLeft - nav.clientWidth / 2 + a.offsetWidth / 2, behavior: 'smooth' });
+					}
+				} else {
+					a.removeAttribute('aria-current');
+				}
 			});
 		};
 
-		const mm = gsap.matchMedia();
-		mm.add('(min-width: 761px)', () => {
-			$$('.menu-band', menuSection).forEach((band) => animateBand(band, false));
-			$$('.menu-visual', menuSection).forEach((vis) => {
-				gsap.fromTo(vis, { yPercent: -3 }, {
-					yPercent: 3,
-					ease: 'none',
-					scrollTrigger: { trigger: vis, start: 'top bottom', end: 'bottom top', scrub: true },
-				});
-			});
+		if (panels.length && 'IntersectionObserver' in window) {
+			const io = new IntersectionObserver((entries) => {
+				const visible = entries.filter((e) => e.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+				if (visible.length) setActive(visible[0].target.id);
+			}, { rootMargin: '-22% 0px -62% 0px', threshold: 0 });
+			panels.forEach((p) => io.observe(p));
+		}
+
+		gsap.from('.s-names__cta', {
+			y: 20,
+			opacity: 0.25,
+			duration: 0.7,
+			ease: 'power3.out',
+			clearProps: 'transform,opacity',
+			scrollTrigger: { trigger: '.s-names__cta', start: 'top 92%', once: true },
 		});
 
-		mm.add('(max-width: 760px)', () => {
-			$$('.menu-band', menuSection).forEach((band) => animateBand(band, true));
+		panels.forEach((panel) => {
+			gsap.from(panel, {
+				y: 16,
+				opacity: 0.35,
+				duration: 0.55,
+				ease: 'power3.out',
+				clearProps: 'transform,opacity',
+				scrollTrigger: { trigger: panel, start: 'top 94%', once: true },
+			});
 		});
 	}
 
